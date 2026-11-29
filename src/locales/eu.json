@@ -22,6 +22,7 @@
     },
     "COPYING": "Kopiatzen {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "Eramaten {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "{{time}} falta dira",
     "REMOVING": "Jatorritik ezabatzen… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Fitxategi {{count}} kopiatuko duzu ({{size}}). Jarraitu?",

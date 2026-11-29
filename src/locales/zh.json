@@ -19,6 +19,7 @@
     },
     "COPYING": "正在复制 {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "正在移动 {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "剩余 {{time}}",
     "REMOVING": "正在从源位置删除… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "other": "即将复制 {{count}} 个文件（{{size}}）。是否继续？"

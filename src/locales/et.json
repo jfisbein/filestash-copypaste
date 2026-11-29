@@ -22,6 +22,7 @@
     },
     "COPYING": "Kopeerimine {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "Teisaldamine {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "jäänud {{time}}",
     "REMOVING": "Allikast eemaldamine… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Kopeeritakse {{count}} fail ({{size}}). Kas jätkata?",

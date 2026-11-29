@@ -25,6 +25,7 @@
     },
     "COPYING": "Kopírovanie {{i}}/{{n}} · {{done}} z {{total}} · {{rate}}/s",
     "MOVING": "Presúvanie {{i}}/{{n}} · {{done}} z {{total}} · {{rate}}/s",
+    "ETA": "zostáva {{time}}",
     "REMOVING": "Odstraňovanie zo zdroja… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Skopíruje sa {{count}} súbor ({{size}}). Pokračovať?",

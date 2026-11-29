@@ -25,6 +25,7 @@
     },
     "COPYING": "Kopijuojama {{i}}/{{n}} · {{done}} iš {{total}} · {{rate}}/s",
     "MOVING": "Perkeliama {{i}}/{{n}} · {{done}} iš {{total}} · {{rate}}/s",
+    "ETA": "liko {{time}}",
     "REMOVING": "Šalinama iš šaltinio… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Bus nukopijuotas {{count}} failas ({{size}}). Tęsti?",

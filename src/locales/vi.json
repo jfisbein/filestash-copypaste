@@ -19,6 +19,7 @@
     },
     "COPYING": "Đang sao chép {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "Đang di chuyển {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "còn {{time}}",
     "REMOVING": "Đang xóa khỏi nguồn… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "other": "Sắp sao chép {{count}} tệp ({{size}}). Tiếp tục?"

@@ -22,6 +22,7 @@
     },
     "COPYING": "Copiant {{i}}/{{n}} · {{done}} de {{total}} · {{rate}}/s",
     "MOVING": "Movent {{i}}/{{n}} · {{done}} de {{total}} · {{rate}}/s",
+    "ETA": "falten {{time}}",
     "REMOVING": "Esborrant de l'origen… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Copiaràs {{count}} fitxer ({{size}}). Vols continuar?",

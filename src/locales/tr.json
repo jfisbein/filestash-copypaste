@@ -22,6 +22,7 @@
     },
     "COPYING": "Kopyalanıyor {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "Taşınıyor {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "{{time}} kaldı",
     "REMOVING": "Kaynaktan kaldırılıyor… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "{{count}} dosya ({{size}}) kopyalanacak. Devam edilsin mi?",

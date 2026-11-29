@@ -19,6 +19,7 @@
     },
     "COPYING": "正在複製 {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "正在移動 {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "剩餘 {{time}}",
     "REMOVING": "正在從來源刪除… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "other": "即將複製 {{count}} 個檔案（{{size}}）。要繼續嗎？"

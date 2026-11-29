@@ -22,6 +22,7 @@
     },
     "COPYING": "Kopierer {{i}}/{{n}} · {{done}} av {{total}} · {{rate}}/s",
     "MOVING": "Flytter {{i}}/{{n}} · {{done}} av {{total}} · {{rate}}/s",
+    "ETA": "{{time}} igjen",
     "REMOVING": "Fjerner fra kilden… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Du er i ferd med å kopiere {{count}} fil ({{size}}). Fortsette?",

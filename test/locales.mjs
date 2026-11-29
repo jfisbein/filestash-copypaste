@@ -4,7 +4,7 @@
 // placeholders, and every plural form its language uses for whole numbers.
 import fs from "node:fs";
 import path from "node:path";
-import { LANGUAGES, REGIONAL, pickLanguage, load, t } from "../src/i18n.js";
+import { LANGUAGES, REGIONAL, pickLanguage, load, t, duration } from "../src/i18n.js";
 
 const dir = path.join(path.dirname(new URL(import.meta.url).pathname), "../src/locales");
 let failures = 0;
@@ -88,6 +88,19 @@ check(t("COPY") === "Copiar" && t("CUT") === "Cut", "a key missing in a language
 check(t("NO_SUCH_KEY") === "NO_SUCH_KEY", "an unknown key comes back as itself");
 check(t("COPY_DONE", { count: 2, size: "3 MB" }) === "Copy finished: 2 files (3 MB)", "placeholders filled", t("COPY_DONE", { count: 2, size: "3 MB" }));
 check(t("COPY_DONE", { count: 1 }) === "Copy finished: 1 file ({{size}})", "a placeholder without a value is left as it is");
+// duration(): the time left, coarse, in the page's language; plain units where Intl.DurationFormat is missing
+const durations = (list) => list.map(duration).join(" | ");
+await load("en-US", fake({ en }));
+if (typeof Intl.DurationFormat === "function") {
+    const got = durations([3, 30, 56, 600, 3569, 3725]);
+    check(got === "5 sec | 30 sec | 1 min | 10 min | 59 min | 1 hr, 2 min", "duration: seconds by 5, minutes, hours and minutes", got);
+}
+const DurationFormat = Intl.DurationFormat;
+delete Intl.DurationFormat;
+const plain = durations([3, 30, 56, 3600, 3725]);
+Intl.DurationFormat = DurationFormat;
+check(plain === "5 s | 30 s | 1 min | 1 h | 1 h 2 min", "duration without Intl.DurationFormat", plain);
+
 const consoleError = console.error;
 console.error = () => {}; // load() reports the two failed fetches
 await load("de-DE", fake({}));

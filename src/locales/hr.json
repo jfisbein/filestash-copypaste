@@ -25,6 +25,7 @@
     },
     "COPYING": "Kopiranje {{i}}/{{n}} · {{done}} od {{total}} · {{rate}}/s",
     "MOVING": "Premještanje {{i}}/{{n}} · {{done}} od {{total}} · {{rate}}/s",
+    "ETA": "preostalo {{time}}",
     "REMOVING": "Uklanjanje iz izvora… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Kopirat će se {{count}} datoteka ({{size}}). Nastaviti?",

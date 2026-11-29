@@ -11,7 +11,7 @@ import { currentPath } from "../../pages/filespage/helper.js";
 import { refresh } from "../../pages/filespage/model_files.js";
 import Notification from "../../components/notification.js";
 import { plan, planRename, execute, removeSources, shareOf, splitPath, CopyError } from "./engine.js?v=__V__"; // __V__: set by build.py
-import { load, t } from "./i18n.js?v=__V__";
+import { load, t, duration } from "./i18n.js?v=__V__";
 
 const GiB = 1024 * 1024 * 1024;
 const CONFIRM_FILES = 2000;
@@ -31,6 +31,7 @@ const bg = {
     available: false,
     jobs: [], // as the service lists them
     now: 0, // the service's clock, for rates
+    rates: new Map(), // id -> { meter, rate } of the running jobs, updated once per poll
     open: false, // the panel
     timer: null,
     mine: new Set(), // jobs started from this page: their confirmation is asked here
@@ -91,6 +92,31 @@ function human(bytes) {
         i += 1;
     }
     return `${bytes.toLocaleString(undefined, { maximumFractionDigits: i === 0 ? 0 : 1 })} ${units[i]}`;
+}
+
+// The transfer rate over about the last minute (since the start, until there is a minute), so the
+// speed and the time left follow a change of pace without jumping at every sample.
+const RATE_WINDOW = 60_000;
+function rateMeter(start) {
+    const samples = [[start, 0]];
+    return (time, bytes) => {
+        if (time - samples[samples.length - 1][0] >= 1000) samples.push([time, bytes]);
+        while (samples.length > 2 && time - samples[1][0] >= RATE_WINDOW) samples.shift();
+        const [t0, b0] = samples[0];
+        return time > t0 ? (bytes - b0) * 1000 / (time - t0) : 0;
+    };
+}
+
+// "Copying 3/20 · 1 GB of 35 GB · 14 MB/s · 40 min left". The time left shows once the copy has run
+// for a few seconds, so the first, unsteady rate does not give a wild estimate.
+function progressText(move, { files, total, bytes, totalBytes, rate, elapsed }) {
+    const text = t(move ? "MOVING" : "COPYING", {
+        i: Math.min(files + 1, Math.max(total, 1)), n: total,
+        done: human(bytes), total: human(totalBytes), rate: human(rate),
+    });
+    return elapsed >= 5000 && rate > 0 && totalBytes > bytes
+        ? `${text} · ${t("ETA", { time: duration((totalBytes - bytes) / rate) })}`
+        : text;
 }
 
 function esc(str) {
@@ -166,18 +192,15 @@ function jobError(job) {
 }
 
 function jobStatus(job) {
-    const total = Math.max(job.totalFiles, 1);
     switch (job.status) {
     case "queued": return t("BG_QUEUED");
     case "planning": return t("SCANNING", { count: job.totalFiles });
     case "awaiting_confirm": return t("BG_WAITING");
-    case "running": {
-        const seconds = Math.max((bg.now - job.started) / 1000, 0.001);
-        return t(job.move ? "MOVING" : "COPYING", {
-            i: Math.min(job.files + 1, total), n: job.totalFiles,
-            done: human(job.bytes), total: human(job.totalBytes), rate: human(job.bytes / seconds),
-        });
-    }
+    case "running": return progressText(job.move, {
+        files: job.files, total: job.totalFiles, bytes: job.bytes, totalBytes: job.totalBytes,
+        rate: bg.rates.get(job.id)?.rate ?? job.bytes * 1000 / Math.max(bg.now - job.started, 1),
+        elapsed: bg.now - job.started,
+    });
     case "removing": return t("BG_REMOVING");
     case "done":
         if (job.note === "ALREADY_HERE") return t("ALREADY_HERE");
@@ -278,10 +301,17 @@ async function pollJobs() {
         bg.available = true;
         bg.jobs = data.jobs;
         bg.now = data.now;
+        const rates = new Map();
+        for (const job of bg.jobs.filter((j) => j.status === "running")) {
+            const meter = bg.rates.get(job.id)?.meter ?? rateMeter(job.started);
+            rates.set(job.id, { meter, rate: meter(data.now, job.bytes) });
+        }
+        bg.rates = rates;
         noticeChanges();
     } catch (_) {
         bg.available = false; // not installed, or not reachable from here: the page works as before
         bg.jobs = [];
+        bg.rates = new Map();
         bg.open = false;
     }
     render();
@@ -478,15 +508,13 @@ async function runJob({ sources, destination, move }) {
             signal.throwIfAborted();
         }
         const started = performance.now();
+        const meter = rateMeter(started);
         const result = await execute(todo, {
             signal,
             onProgress: (files, bytes) => {
                 copied = files;
-                const seconds = Math.max((performance.now() - started) / 1000, 0.001);
-                setStatus(t(move ? "MOVING" : "COPYING", {
-                    i: Math.min(files + 1, total), n: total,
-                    done: human(bytes), total: size, rate: human(bytes / seconds),
-                }));
+                const now = performance.now();
+                setStatus(progressText(move, { files, total, bytes, totalBytes: todo.bytes, rate: meter(now, bytes), elapsed: now - started }));
             },
         });
         if (!move) {

@@ -31,8 +31,9 @@ for (const f of ["copy.js", "engine.js", "i18n.js"]) write(`plugin/copypaste.zip
 for (const f of fs.readdirSync(path.join(src, "locales"))) write(`plugin/copypaste.zip/locales/${f}`, fs.readFileSync(path.join(src, "locales", f), "utf8"));
 
 // ---------------------------------------------------------------- the expected texts
-const { pickLanguage } = await import(pathToFileURL(path.join(src, "i18n.js")));
+const { pickLanguage, load: loadI18n, duration } = await import(pathToFileURL(path.join(src, "i18n.js")));
 const lang = pickLanguage(language);
+await loadI18n(language, async () => ({})); // only for duration(), which needs the language
 const en = JSON.parse(fs.readFileSync(path.join(src, "locales/en.json"), "utf8"));
 const dict = lang === "en" ? {} : JSON.parse(fs.readFileSync(path.join(src, `locales/${lang}.json`), "utf8"));
 const rules = new Intl.PluralRules(lang);
@@ -280,13 +281,23 @@ check(panel().includes(`data-plg="jobs"`) && panel().includes(T("BG_JOBS", { cou
 
 // the strip at the bottom is what a phone shows: the toolbar can be wider than the screen
 const strip = dockHtml();
-check(dockShown() && strip.includes("loose.txt → /b/") && strip.includes(T("COPYING", { i: 1, n: 1, done: "976.6 KB", total: "3.8 MB", rate: "97.7 KB" })) && strip.includes("width:25.0%") && !strip.includes("plg-panel"),
-    "while a job runs, a strip outside the toolbar shows its name, bytes, rate and bar", strip.match(new RegExp(T("COPYING", { i: 1, n: 1, done: ".*?", total: ".*?", rate: ".*?" })))?.[0]);
+// 1 MB of 4 MB in 10 s: 100 KB/s, so 30 s left
+check(dockShown() && strip.includes("loose.txt → /b/") && strip.includes(`${T("COPYING", { i: 1, n: 1, done: "976.6 KB", total: "3.8 MB", rate: "97.7 KB" })} · ${T("ETA", { time: duration(30) })}`) && strip.includes("width:25.0%") && !strip.includes("plg-panel"),
+    "while a job runs, a strip outside the toolbar shows its name, bytes, rate, time left and bar", strip.match(new RegExp(T("COPYING", { i: 1, n: 1, done: ".*?", total: ".*?", rate: ".*?" })))?.[0]);
 await click("jobs");
 const open = dockHtml();
 check(open.includes("plg-panel") && open.includes("loose.txt → /b/") && open.includes(`data-plg="job-cancel"`) && open.includes("width:25.0%") && !open.includes("job-ok"), "the list (in the dock) shows the job with a progress bar and Cancel");
 
+// the rate is that of about the last minute, not the average since the start: 70 s later at 1.2 MB more,
+// 17 KB/s (the average would say 27 KB/s), and 1.8 MB to go is 105 s
 const copyJob = svc.jobs[0];
+Object.assign(copyJob, { bytes: 2_200_000 });
+svc.now = 170_000;
+await poll();
+const later = `${T("COPYING", { i: 1, n: 1, done: "2.1 MB", total: "3.8 MB", rate: "16.7 KB" })} · ${T("ETA", { time: duration(105) })}`;
+check(dockHtml().includes(later), "the rate and the time left follow the last minute", dockHtml().match(new RegExp(T("COPYING", { i: 1, n: 1, done: ".*?", total: ".*?", rate: ".*?" }) + "[^<]*"))?.[0]);
+svc.now = 100_000;
+
 Object.assign(copyJob, { status: "done", files: 1, bytes: 4_000_000 });
 before = globalThis.__refreshes;
 await poll();

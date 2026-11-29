@@ -51,3 +51,21 @@ export function t(key, vars = {}) {
     }
     return value.replace(/\{\{(\w+)\}\}/g, (match, name) => (name in vars ? String(vars[name]) : match));
 }
+
+// A time left, coarse on purpose (it is an estimate): seconds, in steps of 5, under a minute;
+// whole minutes under an hour; hours and minutes above. Units in the page's language where the
+// browser can (Intl.DurationFormat), short international ones otherwise.
+export function duration(seconds) {
+    const s = Math.max(1, Math.round(seconds));
+    const m = Math.round(s / 60);
+    const parts = s < 55 ? { seconds: Math.ceil(s / 5) * 5 }
+        : m < 60 ? { minutes: m }
+        : { hours: Math.floor(m / 60), minutes: m % 60 };
+    if (typeof Intl.DurationFormat === "function") {
+        try {
+            return new Intl.DurationFormat(state.lang, { style: "short" }).format(parts);
+        } catch (_) {}
+    }
+    if (parts.seconds) return `${parts.seconds} s`;
+    return [parts.hours ? `${parts.hours} h` : "", parts.minutes ? `${parts.minutes} min` : ""].filter(Boolean).join(" ");
+}

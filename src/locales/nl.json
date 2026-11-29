@@ -22,6 +22,7 @@
     },
     "COPYING": "Kopiëren {{i}}/{{n}} · {{done}} van {{total}} · {{rate}}/s",
     "MOVING": "Verplaatsen {{i}}/{{n}} · {{done}} van {{total}} · {{rate}}/s",
+    "ETA": "nog {{time}}",
     "REMOVING": "Verwijderen uit de bron… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Je gaat {{count}} bestand kopiëren ({{size}}). Doorgaan?",

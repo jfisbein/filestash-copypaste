@@ -22,6 +22,7 @@
     },
     "COPYING": "Afrita {{i}}/{{n}} · {{done}} af {{total}} · {{rate}}/s",
     "MOVING": "Færi {{i}}/{{n}} · {{done}} af {{total}} · {{rate}}/s",
+    "ETA": "{{time}} eftir",
     "REMOVING": "Fjarlægi úr upprunanum… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Þú ert að fara að afrita {{count}} skrá ({{size}}). Halda áfram?",

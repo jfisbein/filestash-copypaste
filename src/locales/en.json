@@ -22,6 +22,7 @@
     },
     "COPYING": "Copying {{i}}/{{n}} · {{done}} of {{total}} · {{rate}}/s",
     "MOVING": "Moving {{i}}/{{n}} · {{done}} of {{total}} · {{rate}}/s",
+    "ETA": "{{time}} left",
     "REMOVING": "Removing from the source… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "About to copy {{count}} file ({{size}}). Continue?",
