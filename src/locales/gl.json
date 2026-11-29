@@ -22,6 +22,7 @@
     },
     "COPYING": "Copiando {{i}}/{{n}} · {{done}} de {{total}} · {{rate}}/s",
     "MOVING": "Movendo {{i}}/{{n}} · {{done}} de {{total}} · {{rate}}/s",
+    "ETA": "faltan {{time}}",
     "REMOVING": "Borrando da orixe… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Vas copiar {{count}} ficheiro ({{size}}). Continuar?",

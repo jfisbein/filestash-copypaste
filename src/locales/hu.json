@@ -22,6 +22,7 @@
     },
     "COPYING": "Másolás {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "Áthelyezés {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "még {{time}}",
     "REMOVING": "Eltávolítás a forrásból… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "{{count}} fájl ({{size}}) másolása következik. Folytatod?",

@@ -22,6 +22,7 @@
     },
     "COPYING": "Kopieren {{i}}/{{n}} · {{done}} von {{total}} · {{rate}}/s",
     "MOVING": "Verschieben {{i}}/{{n}} · {{done}} von {{total}} · {{rate}}/s",
+    "ETA": "noch {{time}}",
     "REMOVING": "Entfernen aus der Quelle… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "{{count}} Datei ({{size}}) wird kopiert. Fortfahren?",

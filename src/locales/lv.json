@@ -25,6 +25,7 @@
     },
     "COPYING": "Kopē {{i}}/{{n}} · {{done}} no {{total}} · {{rate}}/s",
     "MOVING": "Pārvieto {{i}}/{{n}} · {{done}} no {{total}} · {{rate}}/s",
+    "ETA": "atlikušas {{time}}",
     "REMOVING": "Dzēš no avota… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "zero": "Failu skaits kopēšanai: {{count}} ({{size}}). Turpināt?",

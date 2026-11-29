@@ -29,7 +29,7 @@ it needs no change to Filestash and no extra service.
   source. That kind of move always asks first.
 - **It never overwrites**: a name already taken in the destination gets a suffix,
   `report (copy).pdf`, `report (copy 2).pdf`, in the user's language.
-- **Progress and cancel** in the toolbar: files, bytes and speed. Cancelling removes the file that was
+- **Progress and cancel** in the toolbar: files, bytes, speed and the time left. Cancelling removes the file that was
   half-written.
 - **In every language Filestash ships**, chosen the same way Filestash chooses its own.
 

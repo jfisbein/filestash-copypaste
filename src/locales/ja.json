@@ -19,6 +19,7 @@
     },
     "COPYING": "コピー中 {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "移動中 {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "残り {{time}}",
     "REMOVING": "移動元から削除中… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "other": "{{count}} 個のファイル（{{size}}）をコピーします。続行しますか？"

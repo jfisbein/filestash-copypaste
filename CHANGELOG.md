@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Time left** in the progress, in the toolbar and in the background strip: "… · 14 MB/s · 3 min left",
+  in the page's language. It appears after the first 5 seconds. The speed shown, and the estimate, are
+  now those of about the last minute instead of the average since the start, so both follow a change
+  of pace (a slow folder of small files, another copy starting). No change to the service.
+- New message `ETA`, translated into every language.
+
 ## v1.3.0 — 2026-11-07
 
 - **Background jobs** (optional): `server/copyjobs.mjs`, a small service that runs the copy or move

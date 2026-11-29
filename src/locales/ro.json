@@ -25,6 +25,7 @@
     },
     "COPYING": "Se copiază {{i}}/{{n}} · {{done}} din {{total}} · {{rate}}/s",
     "MOVING": "Se mută {{i}}/{{n}} · {{done}} din {{total}} · {{rate}}/s",
+    "ETA": "mai rămân {{time}}",
     "REMOVING": "Se elimină din sursă… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Vei copia {{count}} fișier ({{size}}). Continui?",

@@ -19,6 +19,7 @@
     },
     "COPYING": "Menyalin {{i}}/{{n}} · {{done}} dari {{total}} · {{rate}}/s",
     "MOVING": "Memindahkan {{i}}/{{n}} · {{done}} dari {{total}} · {{rate}}/s",
+    "ETA": "sisa {{time}}",
     "REMOVING": "Menghapus dari sumber… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "other": "Akan menyalin {{count}} berkas ({{size}}). Lanjutkan?"

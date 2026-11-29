@@ -22,6 +22,7 @@
     },
     "COPYING": "კოპირება {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "გადატანა {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "დარჩა {{time}}",
     "REMOVING": "წყაროდან წაშლა… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "დაკოპირდება {{count}} ფაილი ({{size}}). გავაგრძელოთ?",

@@ -28,6 +28,7 @@
     },
     "COPYING": "Kopiowanie {{i}}/{{n}} · {{done}} z {{total}} · {{rate}}/s",
     "MOVING": "Przenoszenie {{i}}/{{n}} · {{done}} z {{total}} · {{rate}}/s",
+    "ETA": "pozostało {{time}}",
     "REMOVING": "Usuwanie ze źródła… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "one": "Zostanie skopiowany {{count}} plik ({{size}}). Kontynuować?",

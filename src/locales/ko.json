@@ -19,6 +19,7 @@
     },
     "COPYING": "복사 중 {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
     "MOVING": "이동 중 {{i}}/{{n}} · {{done}} / {{total}} · {{rate}}/s",
+    "ETA": "{{time}} 남음",
     "REMOVING": "원본에서 삭제 중… {{i}}/{{n}}",
     "CONFIRM_COPY": {
         "other": "파일 {{count}}개({{size}})를 복사합니다. 계속하시겠습니까?"
