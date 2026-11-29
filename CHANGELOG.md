@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.4.0 — 2026-11-29
 
 - **Time left** in the progress, in the toolbar and in the background strip: "… · 14 MB/s · 3 min left",
   in the page's language. It appears after the first 5 seconds. The speed shown, and the estimate, are
